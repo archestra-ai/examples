@@ -1,5 +1,5 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { type CoreMessage, stepCountIs, streamText, tool } from "ai";
+import { type ModelMessage, stepCountIs, streamText, tool } from "ai";
 import "dotenv/config";
 import { readFileSync } from "node:fs";
 import * as readline from "node:readline";
@@ -10,7 +10,7 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-const conversationHistory: CoreMessage[] = [];
+const conversationHistory: ModelMessage[] = [];
 
 async function chat(userMessage: string) {
   conversationHistory.push({
